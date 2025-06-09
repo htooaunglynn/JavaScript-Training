@@ -1,0 +1,24 @@
+footer {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+
+footer button {
+    padding: 12px 40px;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 1px 1px 6px gray;
+    border: 1px solid black;
+    margin-right: 100px;
+}
+
+footer button:hover {
+    cursor: pointer;
+    border: 1px solid white;
+    background-color: black;
+}
+
+footer button:hover svg {
+    color: white;
+}
