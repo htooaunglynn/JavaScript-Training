@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>NX Crypto Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <h2>📈 Live Crypto Price Tracker</h2>
+    <div id="refreshNote">Auto-refreshing every <strong>30 seconds</strong> ⏱</div>
+    <div id="statusMessage" class="loading">Loading crypto data...</div>
+
+    <table id="cryptoTable" style="display: none;">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Symbol</th>
+                <th>Price (USD)</th>
+                <th>24h Change</th>
+                <th>UUID</th>
+            </tr>
+        </thead>
+        <tbody id="cryptoBody"></tbody>
+    </table>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+    background: #f9f9f9;
+}
+
+h2 {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+#refreshNote {
+    text-align: center;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 0 10px #ddd;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f1f1f1;
+    font-size: 0.95em;
+}
+
+.positive {
+    color: green;
+}
+
+.negative {
+    color: red;
+}
+
+.loading,
+.error {
+    margin: 15px 0;
+    font-weight: bold;
+    text-align: center;
+}
+
+.loading {
+    color: blue;
+}
+
+.error {
+    color: red;
+}
+
+@media screen and (max-width: 600px) {
+
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+        display: block;
+    }
+
+    thead tr {
+        display: none;
+    }
+
+    tr {
+        margin-bottom: 15px;
+        background: white;
+        box-shadow: 0 0 5px #ddd;
+        padding: 10px;
+    }
+
+    td {
+        border: none;
+        padding: 8px;
+        font-size: 0.95em;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: inline-block;
+        width: 110px;
+        color: #333;
+    }
+}

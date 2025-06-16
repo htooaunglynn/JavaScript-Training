@@ -1,0 +1,6 @@
+body { font-family: Arial; padding: 30px; max-width: 600px; margin: auto; }
+        input, textarea { width: 100%; padding: 10px; margin-bottom: 10px; }
+        button { padding: 10px 20px; }
+        .error { color: red; font-size: 0.9em; }
+        .success { color: green; font-weight: bold; }
+        .loading { color: blue; }
