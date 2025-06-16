@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NX Invoice Example</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <h2>Invoice</h2>
+    <div id="items"></div>
+    <button onclick="NXINVOICE.DOM.addItem()">Add Item</button>
+    <button onclick="NXINVOICE.DOM.calculate()">Calculate Total</button> 
+
+     <h3>Total: $<span id="total">0.00</span></h3>
+    <h4>Invoice ID: <span id="invoice-id"></span></h4>
+
+    <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NX Crypto Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      background: #f9f9f9;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    #refreshNote {
+      text-align: center;
+      font-size: 0.9em;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 10px #ddd;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #f1f1f1;
+      font-size: 0.95em;
+    }
+
+    .positive { color: green; }
+    .negative { color: red; }
+
+    .loading, .error {
+      margin: 15px 0;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .loading { color: blue; }
+    .error { color: red; }
+
+    @media screen and (max-width: 600px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead tr {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 15px;
+        background: white;
+        box-shadow: 0 0 5px #ddd;
+        padding: 10px;
+      }
+
+      td {
+        border: none;
+        padding: 8px;
+        font-size: 0.95em;
+      }
+
+      td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: inline-block;
+        width: 110px;
+        color: #333;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📈 Live Crypto Price Tracker</h2>
+  <div id="refreshNote">Auto-refreshing every <strong>30 seconds</strong> ⏱</div>
+  <div id="statusMessage" class="loading">Loading crypto data...</div>
+
+  <table id="cryptoTable" style="display: none;">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Symbol</th>
+        <th>Price (USD)</th>
+        <th>24h Change</th>
+        <th>UUID</th>
+      </tr>
+    </thead>
+    <tbody id="cryptoBody"></tbody>
+  </table>
+
+  <script>
+    // Namespace Setup
+    var NX = NX || {};
+    NXCRYPTO = NXCRYPTO || {};
+    NXCRYPTO.DOM = {};
+    NXCRYPTO.DATA = {};
+
+    NX.log = function (data1, data2) {
+      if (data1 !== undefined) console.log(data1);
+      if (data2 !== undefined) console.log(data2);
+    };
+
+    NX.uniqueID = function () {
+      return 'xxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        var r = Math.random() * 16 | 0,
+            v = c == 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    };
+
+    // Fetch and render crypto data
+    NXCRYPTO.DOM.fetchData = function () {
+      const status = document.getElementById('statusMessage');
+      const table = document.getElementById('cryptoTable');
+      const tbody = document.getElementById('cryptoBody');
+
+      status.innerText = 'Loading crypto data...';
+
+      fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,dogecoin,solana,cardano')
+        .then(res => res.json())
+        .then(data => {
+          NX.log('Crypto API Data:', data);
+
+          tbody.innerHTML = '';
+          data.forEach(coin => {
+            const row = document.createElement('tr');
+            const changeClass = coin.price_change_percentage_24h >= 0 ? 'positive' : 'negative';
+
+            row.innerHTML = `
+              <td data-label="Name">${coin.name}</td>
+              <td data-label="Symbol">${coin.symbol.toUpperCase()}</td>
+              <td data-label="Price">$${coin.current_price.toFixed(2)}</td>
+              <td data-label="24h Change" class="${changeClass}">${coin.price_change_percentage_24h.toFixed(2)}%</td>
+              <td data-label="UUID">${NX.uniqueID()}</td>
+            `;
+            tbody.appendChild(row);
+          });
+
+          status.innerText = '';
+          table.style.display = 'table';
+        })
+        .catch(err => {
+          NX.log("Error:", err);
+          status.innerText = 'Failed to load data. Please refresh.';
+          status.className = 'error';
+        });
+    };
+
+    // Auto-refresh logic (every 30 seconds)
+    NXCRYPTO.DOM.init = function () {
+      NXCRYPTO.DOM.fetchData();
+      setInterval(NXCRYPTO.DOM.fetchData, 30000); // 30 seconds
+    };
+
+    window.onload = NXCRYPTO.DOM.init;
+  </script>
+</body>
+</html>
