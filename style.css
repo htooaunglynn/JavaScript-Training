@@ -1,0 +1,23 @@
+.bg-red {
+    background-color: red;
+}
+
+.bg-white {
+    background-color: white;
+}
+
+.text-white {
+    color: white;
+}
+
+.text-black {
+    color: black;
+}
+
+.border {
+    border-radius: 10px;
+}
+
+.remove-border {
+    border-radius: none;
+}
